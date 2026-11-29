@@ -34,4 +34,7 @@ models:
     staging:
       +materialized: view
     marts:
-      +materialized: table
+      # external: o mart vira Parquet no lake (gold), não uma tabela dentro do
+      # DuckDB. O DuckDB é só o motor de cálculo. O endereço de cada arquivo
+      # vem do macro gold_location() (macros/gold_location.sql).
+      +materialized: external

@@ -1,3 +1,5 @@
+{{ config(location=gold_location('fct_precos')) }}
+
 select
     d.moeda_sk,
     s.coletado_em,
