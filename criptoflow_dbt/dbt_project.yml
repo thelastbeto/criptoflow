@@ -38,3 +38,9 @@ models:
       # DuckDB. O DuckDB é só o motor de cálculo. O endereço de cada arquivo
       # vem do macro gold_location() (macros/gold_location.sql).
       +materialized: external
+
+vars:
+  # Idade máxima (em horas) do dado mais novo no gold. Acima disso, o teste
+  # assert_gold_fresco falha e o dbt_build fica vermelho (o alarme de freshness).
+  # O DAG roda de hora em hora, então 2 h tolera um run perdido.
+  gold_max_horas: 2
