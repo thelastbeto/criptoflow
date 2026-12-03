@@ -7,3 +7,8 @@ logs/
 CLAUDE.md
 # mockups locais (HTML): a cópia durável fica no Notion
 mockups/
+
+
+# bancos DuckDB gerados pelo dbt, em qualquer pasta (o .wal é o log de escrita)
+*.duckdb
+*.duckdb.wal

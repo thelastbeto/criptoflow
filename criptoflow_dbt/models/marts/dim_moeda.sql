@@ -1,3 +1,5 @@
+{{ config(location=gold_location('dim_moeda')) }}
+
 with base as (
     select
         id, 

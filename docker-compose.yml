@@ -14,6 +14,7 @@ x-airflow-common: &airflow-common
     AIRFLOW_VAR_TOTAL_MOEDAS: "250"
     MINIO_ENDPOINT: "http://minio:9000"
     DBT_S3_ENDPOINT: "minio:9000"
+    DBT_GOLD_PREFIX: "gold"
     PYTHONPATH: "/opt/airflow/project"
   volumes:
     - ./dags:/opt/airflow/dags

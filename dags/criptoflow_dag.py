@@ -19,6 +19,7 @@ with DAG(
     schedule="@hourly",              # de hora em hora (o cron, mas gerenciado)
     start_date=datetime(2026, 1, 1),
     catchup=False,                   # não reprocessa o passado ao ligar
+    max_active_runs=1, # um run por vez: um só escritor do gold no lake
     tags=["criptoflow"],
     dagrun_timeout=timedelta(hours=1),          # o run inteiro não passa de 1h
     default_args={
@@ -41,7 +42,12 @@ with DAG(
             "dbt build "
             "--project-dir /opt/airflow/project/criptoflow_dbt "
             "--profiles-dir /home/airflow/.dbt"
-        ),                                         # transformação: staging + marts + testes
+        ),                                         
+        # transformação: staging + marts + testes
+        # Sem `cwd`, o BashOperator roda numa pasta temporária apagada no fim do run.
+        # O DuckDB do profile (path relativo) nasce e morre ali, DE PROPÓSITO: ele é
+        # só o motor de cálculo. O resultado (gold) vai como Parquet para o lake
+        # (materialização external, ver macros/gold_location.sql).
     )
 
     t_bronze >> t_dbt
